@@ -1,0 +1,56 @@
+<div class="min-h-[calc(100vh-120px)]">
+  <div class="flex">
+    <!-- <aside class="transition-all duration-300" [ngClass]="collapsed ? 'w-16' : 'w-56'">
+      <div class="h-full rounded-xl bg-slate-800 text-white shadow-sm">
+        <div class="flex items-center justify-between px-3 py-3">
+          <button class="rounded-lg bg-slate-700 px-2 py-1 text-xs" (click)="collapsed = !collapsed">
+            <span *ngIf="!collapsed">Rétracter</span>
+            <span *ngIf="collapsed">›</span>
+          </button>
+        </div>
+        <nav class="px-2 py-2">
+          <a routerLink="/dashboard" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-700">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+            <span *ngIf="!collapsed" class="text-sm">Dashboard</span>
+          </a>
+          <a routerLink="/clients" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-700">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h10v-2.5C11 14.17 6.33 13 4 13zm12 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.95 1.97 3.45V19h5v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            <span *ngIf="!collapsed" class="text-sm">Clients</span>
+          </a>
+          <a routerLink="/comptes" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-700">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></svg>
+            <span *ngIf="!collapsed" class="text-sm">Comptes</span>
+          </a>
+          <a routerLink="/transactions" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-700">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 12h7v8H4v-8zm9 5h7v3h-7v-3z"/></svg>
+            <span *ngIf="!collapsed" class="text-sm">Transactions</span>
+          </a>
+        </nav>
+      </div>
+    </aside> -->
+    <section class="flex-1 px-4">
+      <div class="flex items-center justify-between">
+        <h1 class="text-xl font-semibold">Bienvenue</h1>
+        <div class="relative w-80 max-w-full">
+          <input [(ngModel)]="search" placeholder="Rechercher un client..." class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-slate-600" />
+          <div *ngIf="search" class="absolute left-0 right-0 mt-2 rounded-lg border bg-white shadow-sm max-h-56 overflow-auto">
+            <button class="w-full text-left px-3 py-2 text-sm hover:bg-gray-50" *ngFor="let c of filteredClients()">
+              {{ c.nom }} {{ c.prenom }} • {{ c.courriel }}
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div *ngFor="let s of stats" class="rounded-xl border p-4" [ngClass]="[s.color, s.border]">
+          <div class="text-xs text-gray-600">{{ s.label }}</div>
+          <div class="mt-2 text-2xl font-semibold" *ngIf="!loading">{{ s.value }}</div>
+          <div class="mt-2 h-7 skeleton rounded w-20" *ngIf="loading"></div>
+        </div>
+      </div>
+      <div class="mt-6 rounded-xl border bg-white p-4">
+        <div class="text-sm text-gray-700">Aperçu des performances</div>
+        <div class="mt-4 h-40 grid place-items-center text-gray-400">À venir</div>
+      </div>
+    </section>
+  </div>
+</div>

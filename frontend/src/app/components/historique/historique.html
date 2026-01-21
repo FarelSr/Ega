@@ -1,0 +1,48 @@
+<div class="p-6">
+  <div class="flex items-center justify-between">
+    <h2 class="text-xl font-semibold">Historique des Transactions</h2>
+    <div class="flex items-center gap-3">
+      <div>
+        <label class="block text-xs text-gray-600">Du</label>
+        <input type="date" class="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-slate-600"
+               [(ngModel)]="dateDebut" name="dateDebut">
+      </div>
+      <div>
+        <label class="block text-xs text-gray-600">Au</label>
+        <input type="date" class="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-slate-600"
+               [(ngModel)]="dateFin" name="dateFin">
+      </div>
+      <button class="rounded-lg bg-slate-700 text-white px-3 py-2 text-sm hover:bg-slate-800" (click)="getHistorique()">Rechercher</button>
+    </div>
+  </div>
+  <div class="mt-4 rounded-xl border bg-white overflow-hidden">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead>
+        <tr class="bg-gray-50">
+          <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">Date</th>
+          <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">Type</th>
+          <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">Montant</th>
+          <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">Source</th>
+          <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">Destination</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+        <tr *ngIf="isLoading">
+          <td colspan="5" class="px-4 py-6">
+            <div class="h-4 skeleton rounded w-1/3"></div>
+            <div class="mt-2 h-4 skeleton rounded w-1/2"></div>
+          </td>
+        </tr>
+        <tr *ngFor="let t of transactions" class="hover:bg-gray-50">
+          <td class="px-4 py-2 text-sm">{{ t.dateTransaction | date:'short' }}</td>
+          <td class="px-4 py-2 text-sm">
+            <span class="inline-flex items-center rounded-lg px-2 py-1 text-xs" [ngClass]="badgeClass(t)">{{ t.type }}</span>
+          </td>
+          <td class="px-4 py-2 text-sm">{{ t.montant | currency:'XAF':'symbol':'1.0-0' }}</td>
+          <td class="px-4 py-2 text-sm">{{ t.compteSourceNumero || '-' }}</td>
+          <td class="px-4 py-2 text-sm">{{ t.compteDestinationNumero || '-' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

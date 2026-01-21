@@ -1,0 +1,31 @@
+<div class="submit-form">
+  <div *ngIf="!submitted">
+    <h4>Ouvrir un Compte</h4>
+    <form (ngSubmit)="saveCompte()">
+      <div class="form-group">
+        <label for="client">Client</label>
+        <select class="form-control" id="client" required [(ngModel)]="selectedClientId" name="client" [disabled]="clientId != null">
+            <option *ngFor="let client of clients" [value]="client.id">
+                {{ client.nom }} {{ client.prenom }}
+            </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="type">Type de Compte</label>
+        <select class="form-control" id="type" required [(ngModel)]="selectedType" name="type">
+            <option *ngFor="let type of types" [value]="type">{{ type }}</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-success" [disabled]="!selectedClientId">Enregistrer</button>
+      <a routerLink="/comptes" class="btn btn-secondary ml-2">Annuler</a>
+    </form>
+  </div>
+
+  <div *ngIf="submitted">
+    <h4>Compte créé avec succès!</h4>
+    <button class="btn btn-success" (click)="newCompte()">Ouvrir un autre</button>
+    <a routerLink="/comptes" class="btn btn-primary ml-2">Retour à la liste</a>
+  </div>
+</div>

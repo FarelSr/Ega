@@ -1,0 +1,85 @@
+<div class="p-6">
+  <div class="flex items-center justify-between">
+    <h2 class="text-xl font-semibold">Comptes</h2>
+    <a routerLink="/comptes/add" class="inline-flex items-center rounded-lg bg-slate-700 text-white px-3 py-2 text-sm hover:bg-slate-800 transition-colors">
+      Ouvrir un Compte
+    </a>
+  </div>
+  <div class="mt-4 rounded-xl border bg-white overflow-hidden">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead>
+        <tr class="bg-gray-50">
+          <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">Numéro</th>
+          <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">Type</th>
+          <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">Solde</th>
+          <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">Propriétaire</th>
+          <th class="px-4 py-2 text-right text-xs font-medium text-gray-500">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+        <tr *ngIf="isLoading">
+          <td colspan="5" class="px-4 py-6">
+            <div class="h-4 skeleton rounded w-1/3"></div>
+            <div class="mt-2 h-4 skeleton rounded w-1/2"></div>
+          </td>
+        </tr>
+        <tr *ngFor="let compte of comptes; let i = index"
+            class="hover:bg-gray-50 cursor-pointer"
+            (click)="setActiveCompte(compte, i)">
+          <td class="px-4 py-2 text-sm">{{ compte.numero }}</td>
+          <td class="px-4 py-2 text-sm">{{ compte.type }}</td>
+          <td class="px-4 py-2 text-sm">{{ compte.solde | currency:'XAF':'symbol':'1.0-0' }}</td>
+          <td class="px-4 py-2 text-sm">{{ compte.proprietaireNomComplet }}</td>
+          <td class="px-4 py-2 text-sm text-right">
+            <a routerLink="/historique/{{ compte.id }}" class="rounded-lg bg-sky-50 border border-sky-200 text-sky-700 px-2 py-1 mr-2">Historique</a>
+            <a routerLink="/releve/{{ compte.id }}" class="rounded-lg bg-gray-50 border border-gray-200 text-gray-700 px-2 py-1">Relevé</a>
+            <div class="mt-2"></div>
+            <button class="rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 px-2 py-1 mr-2" (click)="openTransaction('VERSEMENT', compte)">Versement</button>
+            <button class="rounded-lg bg-amber-50 border border-amber-200 text-amber-700 px-2 py-1 mr-2" (click)="openTransaction('RETRAIT', compte)">Retrait</button>
+            <button class="rounded-lg bg-violet-50 border border-violet-200 text-violet-700 px-2 py-1" (click)="openTransaction('VIREMENT', compte)">Virement</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal -->
+  <div *ngIf="showModal" class="fixed inset-0 z-50">
+    <div class="absolute inset-0 bg-black/30" (click)="closeModal()"></div>
+    <div class="absolute inset-0 grid place-items-center p-4">
+      <div class="w-full max-w-md rounded-xl bg-white shadow-sm border p-6">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-semibold">{{ modalType }} - Compte {{ operation.compteSourceId || operation.compteDestinationId }}</h3>
+          <button class="text-gray-500 hover:text-gray-700" (click)="closeModal()">✖</button>
+        </div>
+        <div class="mt-4 space-y-3">
+          <div *ngIf="modalType === 'VIREMENT'">
+            <label class="block text-sm text-gray-700 mb-1">Compte destination</label>
+            <input type="text" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-slate-600"
+                   [(ngModel)]="destSearch" placeholder="Rechercher par numéro ou propriétaire">
+            <div class="max-h-40 overflow-auto mt-2 rounded-lg border border-gray-200">
+              <button type="button" class="w-full text-left px-3 py-2 text-sm hover:bg-gray-50"
+                      *ngFor="let c of filteredComptes()"
+                      (click)="operation.compteDestinationId = c.id">
+                {{ c.numero }} - {{ c.proprietaireNomComplet }} ({{ c.solde | currency:'XAF':'symbol':'1.0-0' }})
+              </button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-700 mb-1">Montant</label>
+            <input type="number" min="1" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-slate-600"
+                   [(ngModel)]="operation.montant" placeholder="Montant">
+          </div>
+          <div class="text-sm text-gray-600" *ngIf="getSoldePreview() as p">
+            <div *ngIf="p.source !== undefined">Solde source prévisionnel: <span class="font-medium">{{ p.source | currency:'XAF':'symbol':'1.0-0' }}</span></div>
+            <div *ngIf="p.dest !== undefined">Solde destination prévisionnel: <span class="font-medium">{{ p.dest | currency:'XAF':'symbol':'1.0-0' }}</span></div>
+          </div>
+        </div>
+        <div class="mt-6 flex justify-end gap-2">
+          <button class="rounded-lg border border-gray-200 px-3 py-2 text-sm" (click)="closeModal()">Annuler</button>
+          <button class="rounded-lg bg-slate-700 text-white px-3 py-2 text-sm hover:bg-slate-800" (click)="submitTransaction()">Valider</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

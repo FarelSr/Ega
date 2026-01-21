@@ -1,0 +1,105 @@
+<div class="p-6">
+  <div *ngIf="!submitted" class="rounded-xl border bg-white shadow-sm">
+    <div class="px-6 py-4 border-b flex items-center justify-between">
+      <h2 class="text-lg font-semibold">{{ isAddMode ? 'Ajouter Client' : 'Détails du Client' }}</h2>
+      <a routerLink="/clients" class="rounded-lg border border-gray-200 px-3 py-2 text-sm">Retour</a>
+    </div>
+    <div class="px-6 py-4">
+      <div class="flex border-b">
+        <button class="px-4 py-2 text-sm"
+                [ngClass]="activeTab === 'infos' ? 'border-b-2 border-slate-700 text-slate-700' : 'text-gray-500'"
+                (click)="activeTab = 'infos'">Infos Personnelles</button>
+        <button class="px-4 py-2 text-sm"
+                [ngClass]="activeTab === 'comptes' ? 'border-b-2 border-slate-700 text-slate-700' : 'text-gray-500'"
+                (click)="activeTab = 'comptes'" *ngIf="!isAddMode">Liste des Comptes</button>
+      </div>
+
+      <div class="mt-6" *ngIf="activeTab === 'infos'">
+        <form class="grid grid-cols-1 md:grid-cols-2 gap-4" (ngSubmit)="saveClient()">
+          <div>
+            <label class="block text-sm text-gray-700">Nom</label>
+            <input type="text" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-slate-600"
+                   [(ngModel)]="client.nom" name="nom" required>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-700">Prénom</label>
+            <input type="text" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-slate-600"
+                   [(ngModel)]="client.prenom" name="prenom" required>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-700">Date de Naissance</label>
+            <input type="date" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-slate-600"
+                   [(ngModel)]="client.dateNaissance" name="dateNaissance" required>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-700">Sexe</label>
+            <select class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-slate-600"
+                    [(ngModel)]="client.sexe" name="sexe" required>
+              <option value="M">Masculin</option>
+              <option value="F">Féminin</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-700">Adresse</label>
+            <input type="text" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-slate-600"
+                   [(ngModel)]="client.adresse" name="adresse" required>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-700">Téléphone</label>
+            <input type="text" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-slate-600"
+                   [(ngModel)]="client.telephone" name="telephone" required>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-700">Courriel</label>
+            <input type="email" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-slate-600"
+                   [(ngModel)]="client.courriel" name="courriel" required>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-700">Nationalité</label>
+            <input type="text" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-slate-600"
+                   [(ngModel)]="client.nationalite" name="nationalite" required>
+          </div>
+          <div class="col-span-1 md:col-span-2 flex justify-end gap-2 mt-2">
+            <button type="submit" class="rounded-lg bg-slate-700 text-white px-4 py-2 text-sm hover:bg-slate-800">Enregistrer</button>
+            <a routerLink="/clients" class="rounded-lg border border-gray-200 px-4 py-2 text-sm">Annuler</a>
+          </div>
+        </form>
+      </div>
+
+      <div class="mt-6" *ngIf="activeTab === 'comptes' && !isAddMode">
+        <div class="rounded-lg border">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead>
+              <tr class="bg-gray-50">
+                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">Numéro</th>
+                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">Type</th>
+                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">Solde</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              <tr *ngFor="let c of comptes" class="hover:bg-gray-50">
+                <td class="px-4 py-2 text-sm">{{ c.numero }}</td>
+                <td class="px-4 py-2 text-sm">{{ c.type }}</td>
+                <td class="px-4 py-2 text-sm">{{ c.solde | currency:'XAF':'symbol':'1.0-0' }}</td>
+              </tr>
+              <tr *ngIf="comptes.length === 0">
+                <td colspan="3" class="px-4 py-4 text-sm text-gray-500">Aucun compte pour ce client.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-4">
+          <a [routerLink]="'/comptes/add/' + id" class="rounded-lg bg-slate-700 text-white px-3 py-2 text-sm hover:bg-slate-800">Ouvrir un compte</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="submitted" class="rounded-xl border bg-white shadow-sm p-6">
+    <h4 class="text-lg font-semibold">Client enregistré avec succès!</h4>
+    <div class="mt-4 flex gap-2">
+      <button class="rounded-lg bg-slate-700 text-white px-4 py-2 text-sm hover:bg-slate-800" (click)="newClient()">Ajouter un autre</button>
+      <a routerLink="/clients" class="rounded-lg border border-gray-200 px-4 py-2 text-sm">Retour à la liste</a>
+    </div>
+  </div>
+</div>

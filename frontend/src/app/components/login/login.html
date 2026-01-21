@@ -1,0 +1,72 @@
+<div class="min-h-screen grid place-items-center px-4">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-0 bg-white shadow-sm rounded-xl overflow-hidden w-full max-w-4xl">
+    <div class="bg-slate-800 text-white p-8 md:p-10">
+      <div class="flex items-center gap-2">
+        <img src="/EgaLogo.png" alt="Ega Banque" class="h-9 w-9 rounded-lg bg-white object-contain" />
+        <div class="font-semibold">Ega Banque</div>
+      </div>
+      <div class="mt-10">
+        <h2 class="text-2xl font-semibold">Espace Gestionnaire</h2>
+        <p class="mt-2 text-slate-300">Accédez à votre tableau de bord pour gérer les portefeuilles clients et superviser les transactions.</p>
+      </div>
+      <div class="mt-10 opacity-60 text-xs"></div>
+    </div>
+    <div class="p-8 md:p-10">
+      <form *ngIf="!isLoggedIn" name="form" (ngSubmit)="f.form.valid && onSubmit()" #f="ngForm" novalidate class="space-y-6">
+        <div>
+          <label for="username" class="block text-sm font-medium text-gray-700">Nom d'utilisateur</label>
+          <input
+            id="username"
+            type="text"
+            class="mt-2 w-full rounded-lg border px-3 py-2 text-sm outline-none transition-colors"
+            [ngClass]="{
+              'border-gray-300 focus:border-slate-600': !username.invalid || !f.submitted,
+              'border-red-400 focus:border-red-500': username.invalid && f.submitted
+            }"
+            name="username"
+            [(ngModel)]="form.username"
+            required
+            #username="ngModel"
+          />
+          <p *ngIf="username.errors && f.submitted" class="mt-2 text-sm text-red-600">Nom d'utilisateur requis</p>
+        </div>
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-700">Mot de passe</label>
+          <input
+            id="password"
+            type="password"
+            class="mt-2 w-full rounded-lg border px-3 py-2 text-sm outline-none transition-colors"
+            [ngClass]="{
+              'border-gray-300 focus:border-slate-600': !password.invalid || !f.submitted,
+              'border-red-400 focus:border-red-500': password.invalid && f.submitted
+            }"
+            name="password"
+            [(ngModel)]="form.password"
+            required
+            minlength="6"
+            #password="ngModel"
+          />
+          <p *ngIf="password.errors && f.submitted" class="mt-2 text-sm text-red-600">
+            <span *ngIf="password.errors['required']">Mot de passe requis</span>
+            <span *ngIf="password.errors['minlength']">Le mot de passe doit faire au moins 6 caractères</span>
+          </p>
+        </div>
+        <button type="submit"
+          class="relative w-full inline-flex items-center justify-center rounded-lg bg-slate-700 text-white px-4 py-2 text-sm font-medium hover:bg-slate-800 transition-colors disabled:opacity-60"
+          [disabled]="loading">
+          <span *ngIf="!loading">Se connecter</span>
+          <span *ngIf="loading" class="flex items-center gap-2">
+            <svg class="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            Connexion...
+          </span>
+        </button>
+        <div class="rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm p-3" *ngIf="f.submitted && isLoginFailed">
+          Échec de la connexion: {{ errorMessage }}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
